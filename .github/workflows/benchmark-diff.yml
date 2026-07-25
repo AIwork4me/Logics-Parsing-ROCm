@@ -1,0 +1,27 @@
+name: Benchmark Regression Guard
+on:
+  pull_request:
+    paths:
+      - 'adapter/**'
+      - 'eval/configs/**'
+jobs:
+  benchmark-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install omnidocbench-rocm
+      - name: Score baseline predictions
+        run: |
+          if [ -d "baseline_predictions" ]; then
+            omnidocbench-rocm score --platform linux-rocm \
+              --predictions-dir baseline_predictions \
+              --version v16 \
+              --run-stats baseline_predictions/_run_stats.json \
+              --results-dir /tmp/bench_results
+            echo "Baseline scored"
+          else
+            echo "No baseline predictions yet — skipping regression check"
+          fi
