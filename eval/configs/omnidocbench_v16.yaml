@@ -7,5 +7,5 @@ limit_pages: null
 metrics:
   text_block: [Edit_dist]
   reading_order: [Edit_dist]
-  table: [TEDS]
-  display_formula: [CDM]
+  table: [TEDS, TEDS_structure_only]
+  display_formula: [CDM, Edit_dist]
