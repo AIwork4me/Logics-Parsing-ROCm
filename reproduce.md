@@ -3,12 +3,17 @@ model_id: "logics-parsing-v2"
 backend: "vllm"
 hardware:
   gpu: "AMD gfx1100"
+  vram_min_gb: 48
 environment:
   type: "venv"
+  rocm: "7.12"
 command: |
-  # TODO: fill in your reproduction command
+  omnidocbench-rocm run --stage all --platform linux-rocm --version v16 --revision 2b161d0 \
+    --adapter adapter/run_adapter.py --model-id logics-parsing-v2 \
+    --backend vllm --server-url http://127.0.0.1:8000/v1 --api-model-name logics-parsing-v2
 expected_overall:
   value: 0.0
+  tolerance: 0.5
 ---
 
 # Reproduce logics-parsing-v2 on AMD ROCm
@@ -17,19 +22,28 @@ expected_overall:
 
 1. `rocminfo` outputs GPU info: `rocminfo | grep -E "Name:|VRAM"`
 2. `/dev/kfd` accessible: `ls -la /dev/kfd`
-3. VRAM >= minimum required (see environment)
+3. VRAM >= 48 GB
 
 ## Quickstart
 
-TODO: fill in the paste-and-run command for your model.
-
+### 1. Download weights
 ```bash
-# TODO: docker run or venv command
+python adapter/setup/download_model.py
+```
+
+### 2. Start vLLM server
+```bash
+vllm serve weights/Logics-Parsing-v2 --host 0.0.0.0 --port 8000 --dtype bfloat16
+```
+
+### 3. Run evaluation
+```bash
+make eval-linux
 ```
 
 ## Expected output
 
-Overall **TODO** (+/-0.5 tolerance). Full run takes ~TODO.
+Overall **TBD** (+/-0.5 tolerance). Full 1651-page run takes ~5-8 minutes with vLLM (8 concurrent).
 
 ## If it fails
 

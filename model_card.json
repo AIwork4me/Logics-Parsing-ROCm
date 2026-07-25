@@ -8,11 +8,18 @@
   "omnidocbench_version": "v1.6",
   "overall": null,
   "submetrics": {},
-  "hardware": {"gpu": "", "vram": "", "rocm_driver": ""},
+  "hardware": {"gpu": "AMD gfx1100", "vram": "48 GB", "rocm_driver": "7.12"},
   "artifacts": {},
-  "backend": "",
+  "backend": "vllm",
   "execution_provider": "",
   "backend_family": "rocm",
   "compatibility_status": "first-class",
-  "target_backend": ""
+  "target_backend": "vllm",
+  "license": "Apache-2.0",
+  "commercial_use": "No restrictions",
+  "official_reference": {
+    "source": "https://github.com/alibaba/Logics-Parsing (OmniDocBench v1.5)",
+    "source_overall": 93.23,
+    "note": "Official NVIDIA v1.5 vs this repo ROCm v1.6 — delta includes dataset version differences"
+  }
 }
