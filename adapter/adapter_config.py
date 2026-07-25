@@ -1,25 +1,29 @@
 """Adapter configuration for Logics-Parsing-ROCm.
 
-Edit the defaults below to match how your model is served (local weights, a
-vLLM/llama.cpp server, an ONNX runtime EP, ...). The adapter reads these via the
-``config`` dict passed to :func:`run_adapter.run_adapter`; the CLI in
-``run_adapter.py`` populates the same dict from its flags.
+Logics-Parsing-v2: Qwen3-VL model served via vLLM on ROCm.
+Direct Python API also available via transformers backend.
 """
 from __future__ import annotations
 
-# Inference backend. ``smoke`` ships a no-GPU placeholder so the repo is
-# runnable out of the box. Replace with one of: vllm | llama-cpp-server |
-# onnx-rocm | onnx-directml | <your-own> once you wire up ``_infer``.
-BACKEND = "smoke"
+BACKEND = "vllm"
 
-# vLLM / OpenAI-compatible server URL (empty = spawn locally).
-SERVER_URL = ""
+SERVER_URL = "http://127.0.0.1:8000/v1"
 
-# Model name as registered on the server (for API-style backends).
 API_MODEL_NAME = "logics-parsing-v2"
 
-# Local weights directory (resolved by the adapter at run time).
-WEIGHTS_DIR = ""
+WEIGHTS_DIR = "weights/Logics-Parsing-v2"
+
+INFERENCE_PARAMS = {
+    "prompt": "QwenVL HTML",
+    "temperature": 0.1,
+    "top_p": 0.5,
+    "repetition_penalty": 1.05,
+    "max_new_tokens": 16384,
+    "max_pixels": 7200 * 32 * 32,
+    "min_pixels": 3136,
+    "attn_implementation": "flash_attention_2",
+    "dtype": "bfloat16",
+}
 
 
 def as_dict() -> dict:
@@ -28,4 +32,5 @@ def as_dict() -> dict:
         "server_url": SERVER_URL,
         "api_model_name": API_MODEL_NAME,
         "weights_dir": WEIGHTS_DIR,
+        "inference_params": INFERENCE_PARAMS,
     }
