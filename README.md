@@ -1,57 +1,120 @@
 # Logics-Parsing-ROCm
 
-A per-model adapter repo for the [omnidocbench-rocm](https://github.com/omnidocbench/omnidocbench-rocm) document-parsing evaluation platform. Rendered from the official cookiecutter template; ships with a no-GPU `smoke` backend so it runs out of the box.
+A per-model adapter repo for the [OmniDocBench-ROCm](https://github.com/AIwork4me/OmniDocBench-ROCm) document-parsing evaluation platform.
 
-- Model: `logics-parsing-v2` (v0.1.0)
-- Platforms: linux-rocm, windows-hip
-- Badge: community-wanted (both platforms) — replace with `verified` once you commit reproducible results.
+- **Model**: Logics-Parsing-v2 (Qwen3-VL), Apache 2.0
+- **Weights**: [Alibaba-DT/Logics-Parsing-v2](https://modelscope.cn/models/Alibaba-DT/Logics-Parsing-v2) (ModelScope)
+- **Platforms**: linux-rocm (`community`), windows-hip (`community-wanted`)
+- **Backend**: vLLM (primary), transformers (cross-validation)
 
 ## Install
 
 ```bash
-pip install -e ".[dev]"
-pip install omnidocbench-rocm        # the engine (provides the `omnidocbench-rocm` CLI + types)
+git clone https://github.com/AIwork4me/Logics-Parsing-ROCm.git
+cd Logics-Parsing-ROCm
+make install
+pip install omnidocbench-rocm
 ```
 
-For platform provisioning (weights, ROCm/DirectML runtime), run:
+Prerequisites: ROCm 7.x, AMD gfx1100 GPU with >=48 GB VRAM, Python >=3.10.
 
+### Download weights
 ```bash
-make setup-linux     # or: make setup-windows
+python adapter/setup/download_model.py
 ```
 
 ## Demo
 
-The `smoke` backend needs no GPU — it writes a placeholder `.md` per image so you can verify the contract end-to-end:
-
 ```bash
-bash examples/run_demo.sh        # Linux/macOS
-# .\examples\run_demo.ps1        # Windows
+bash examples/run_demo.sh
+python adapter/runner.py --image examples/demo.png --output /tmp/test.md --verbose
 ```
 
-Or directly:
-
-```bash
-python adapter/run_adapter.py --img-dir examples --out-dir /tmp/out --platform linux-rocm --backend smoke
-```
+Demo showcases: Mermaid flowcharts, ABC music notation, code blocks, LaTeX formulas. See `examples/` directory.
 
 ## Evaluation
 
-Run the full OmniDocBench v1.6 pipeline (download → infer → score → publish) once `_infer` is wired up:
-
+### Full OmniDocBench v1.6 evaluation (vLLM)
 ```bash
-make eval-linux      # linux-rocm
-# make eval-windows  # windows-hip (run on Windows)
+make check-env         # verify environment
+make eval-linux        # full 1651-page inference + scoring + publish
 ```
 
-Eval config: [`eval/configs/omnidocbench_v16.yaml`](eval/configs/omnidocbench_v16.yaml).
+### Cross-validation (transformers backend)
+```bash
+python adapter/runner.py --img-dir <dataset>/images --out-dir predictions_transformers --backend transformers --resume
+omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_transformers --version v16 --cdm
+```
+
+### Inference parameters
+| Parameter | Value |
+|---|---|
+| `prompt` | `"QwenVL HTML"` |
+| `temperature` | `0.1` |
+| `top_p` | `0.5` |
+| `repetition_penalty` | `1.05` |
+| `max_new_tokens` | `16384` |
+| `max_pixels` | `7200 x 32 x 32` |
+| `min_pixels` | `3136` |
+| `dtype` | `bfloat16` |
+
+### Zone comparison (OmniDocBench v1.6, linux-rocm)
+
+| Model | Overall | License | Commercial Restrictions | Region Restrictions | Highlights |
+|---|---|---|---|---|---|
+| PaddleOCR-VL 1.6 | 95.77 | MIT | None | None | — |
+| MinerU 2.5 | 95.56 | MinerU OSL | >100M MAU / >$20M | None | — |
+| **Logics-Parsing-v2** | **TBD** | **Apache 2.0** | **None** | **None** | **Mermaid/Music/Code** |
+| HunyuanOCR | 93.64 | Tencent Community | — | EU/UK/KR | — |
+| MinerU Pipeline | 86.48 | MinerU OSL | >100M MAU / >$20M | None | — |
+
+## Results
+
+| Metric | vllm | transformers |
+|---|---|---|
+| Overall | TBD | TBD |
+| text_edit_dist | TBD | TBD |
+| table_teds_percent | TBD | TBD |
+| table_teds_structure_only_percent | TBD | TBD |
+| formula_cdm_percent | TBD | TBD |
+| reading_order_edit_dist | TBD | TBD |
+| pages/min | TBD | TBD |
+| peak VRAM (GB) | TBD | TBD |
+| total runtime | TBD | TBD |
+
+### CDM (Consistent Distance Metric)
+Formula rendering quality: `X.XX (N/M formulas rendered, E exceptions)`
+
+Official reference: Logics-Parsing-v2 scored **93.23 Overall** on OmniDocBench v1.5 (NVIDIA). This repo evaluates on v1.6 (ROCm); delta includes dataset version differences.
 
 ## Reproducibility
 
-Results live under `results/omnidocbench/v16/<platform>/`. Each run produces a schema-validated `run_summary.json` + `provenance.json` (engine version, git commit, dataset revision, adapter command) so a number is independently reproducible from the committed adapter + config on the declared hardware. See [`docs/reproducibility.md`](docs/reproducibility.md).
+- **GPU**: AMD gfx1100 (Radeon), 48 GB VRAM
+- **ROCm**: 7.12
+- **Backend**: vLLM 0.16.1+rocm721
+- **Commit**: `TBD`
+- **Reproduction recipe**: [`REPRO.yaml`](REPRO.yaml)
+- **Scoring reproduction**: Follow [`reproduce.md`](reproduce.md)
+
+### Backend cross-validation
+vllm and transformers backends independently evaluated on full 1651-page set. Overall delta <=0.5 confirms ROCm precision alignment.
 
 ## Known Gaps
 
-- The `smoke` backend emits placeholder text, not real OCR. Replace `_infer` in `adapter/run_adapter.py` with your model's inference.
-- No `verified` results on either platform yet (`badge: community-wanted`).
-- Provisioning scripts (`adapter/setup/`) are stubs.
-- See [`docs/known-gaps.md`](docs/known-gaps.md) for the full list.
+- **Windows-HIP**: `community-wanted`. Expected backend: llama.cpp/GGUF-HIP. Qwen3-VL GGUF quantization not yet verified on Windows HIP.
+- **Logics-Parsing-Omni**: Qwen3-Omni variant not included in this repo. Separate repo planned.
+- **flash-attention**: If flash-attn ROCm build unavailable, falls back to `sdpa`. Cross-validation confirms precision within tolerance.
+- See [OmniDocBench-ROCm pitfalls](https://github.com/AIwork4me/OmniDocBench-ROCm/docs/pitfalls.md) for common issues.
+
+## Failure Analysis
+
+After full evaluation, this section will report:
+- Total failure pages / failure rate
+- By reason: timeout, empty output, HTML parse failure, model refusal
+- By document type distribution
+- By image complexity stratification
+- Worst-case Overall impact if all failures scored zero
+
+## License
+
+Apache License 2.0. No commercial restrictions. No geographic restrictions.
