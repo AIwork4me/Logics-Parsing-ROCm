@@ -7,7 +7,7 @@
 - **平台**：linux-rocm（`community`），windows-hip（`community-wanted`）
 - **后端**：vLLM（主），transformers（交叉验证）
 
-## 安装
+## 安装（Install）
 
 ```bash
 git clone https://github.com/AIwork4me/Logics-Parsing-ROCm.git
@@ -23,7 +23,7 @@ pip install omnidocbench-rocm
 python adapter/setup/download_model.py
 ```
 
-## 演示
+## 演示（Demo）
 
 ```bash
 bash examples/run_demo.sh
@@ -32,7 +32,7 @@ python adapter/runner.py --image examples/demo.png --output /tmp/test.md --verbo
 
 特色展示：Mermaid 流程图、ABC 乐谱、代码块、LaTeX 公式。详见 `examples/` 目录。
 
-## 评测
+## 评测（Evaluation）
 
 ### 完整 OmniDocBench v1.6 评测（vLLM）
 ```bash
@@ -61,7 +61,7 @@ make eval-linux
 
 **差异化优势**：唯一同时满足 Apache 2.0 + 无任何限制 + SOTA 级分数 + 代码/乐谱/流程图特色输出的模型。
 
-## 复现性
+## 复现性（Reproducibility）
 
 - **GPU**：AMD gfx1100，48 GB VRAM
 - **ROCm**：7.12
@@ -69,7 +69,7 @@ make eval-linux
 - **复现配方**：[`REPRO.yaml`](REPRO.yaml)
 - **评分复现**：[`reproduce.md`](reproduce.md)
 
-## 已知局限
+## 已知局限（Known Gaps）
 
 - **Windows-HIP**：`community-wanted`。预期后端 llama.cpp/GGUF-HIP，Qwen3-VL GGUF 量化尚未在 Windows HIP 上验证。
 - **flash-attention**：如 ROCm 构建不可用，回退至 `sdpa`。交叉验证确认精度在容限内。
