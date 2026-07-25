@@ -1,0 +1,28 @@
+# REPRO.yaml — machine-verifiable reproduction lockfile.
+# schema_version: 1
+# Fill in all TODO fields after scoring your model and publishing evidence.
+
+schema_version: 1
+model_id: "logics-parsing-v2"
+platform: "TODO"
+backend: "TODO"
+overall: 0.0
+tolerance: 0.5
+command: "TODO"
+weights:
+  model: "TODO"
+  revision: "TODO"
+  sha256: "TODO"
+environment:
+  type: "TODO"
+  image: "TODO"
+  rocm: "TODO"
+hardware:
+  gpu: "TODO"
+  vram_mb: 0
+dataset:
+  name: "OmniDocBench"
+  version: "v1.6"
+  revision: "2b161d0"
+  gt_sha256: "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
+git_commit: "TODO"
