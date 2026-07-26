@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-07-26T00:24:18.503330+00:00",
+  "git_commit": "076daec1874ad0dbba7745e54586cbaf2778d9b7",
+  "engine_version": "0.3.2",
+  "model_id": "logics-parsing-v2",
+  "platform": "linux-rocm",
+  "vlm_server_url": "",
+  "api_model_name": "",
+  "adapter_command": "python adapter/runner.py --img-dir <dataset>/images --out-dir predictions/logics-parsing-v2 --platform linux-rocm --backend vllm",
+  "scoring_config_path": ".",
+  "dataset_manifest_path": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_dataset_identity.json",
+  "dataset_revision": "2b161d0",
+  "prediction_dir": "/workspace/Logics-Parsing-ROCm/predictions/logics-parsing-v2",
+  "page_count": 1651,
+  "ok_pages": 1537,
+  "failed_pages": 114,
+  "fallback_pages": 0,
+  "metric_result_paths": [
+    "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_metric_result.json"
+  ],
+  "run_summary_paths": [
+    "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_run_summary.json"
+  ],
+  "run_stats_path": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_run_stats.json",
+  "backend": "vllm",
+  "packaging_commit": "076daec1874ad0dbba7745e54586cbaf2778d9b7",
+  "prediction_source_commit": "",
+  "prediction_source_command": "",
+  "prediction_source_run_manifest": "",
+  "prediction_manifest_path": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_prediction_manifest.json",
+  "prediction_manifest_sha256": "73132a3ae346bdaa877aad940f65a4acf90cb1c6b17bc04a6f68e49ef9530e0b",
+  "dataset_identity_path": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_dataset_identity.json",
+  "source_metric_result_path": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_quick_match_cdm_metric_result.json",
+  "source_run_stats_path": "predictions/logics-parsing-v2/_run_stats.json",
+  "source_prediction_dir": "/workspace/Logics-Parsing-ROCm/predictions/logics-parsing-v2",
+  "migration_type": ""
+}

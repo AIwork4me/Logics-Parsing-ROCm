@@ -2,14 +2,38 @@
   "schema_version": 1,
   "model_id": "logics-parsing-v2",
   "model_version": "0.1.0",
-  "platforms": ["linux-rocm", "windows-hip"],
-  "badge": {"linux-rocm": "community-wanted", "windows-hip": "community-wanted"},
-  "eval_date": "",
+  "platforms": [
+    "linux-rocm",
+    "windows-hip"
+  ],
+  "badge": {
+    "linux-rocm": "community",
+    "windows-hip": "community-wanted"
+  },
+  "eval_date": "2026-07-25",
   "omnidocbench_version": "v1.6",
-  "overall": null,
-  "submetrics": {},
-  "hardware": {"gpu": "AMD gfx1100", "vram": "48 GB", "rocm_driver": "7.12"},
-  "artifacts": {},
+  "overall": 90.42,
+  "submetrics": {
+    "text_edit_dist": 0.1063,
+    "table_teds_percent": 86.69,
+    "table_teds_structure_only_percent": 89.85,
+    "formula_cdm_percent": 95.2,
+    "formula_edit_dist": 0.1105,
+    "reading_order_edit_dist": 0.1951
+  },
+  "hardware": {
+    "gpu": "AMD gfx1100",
+    "vram": "48 GB",
+    "rocm_driver": "7.12"
+  },
+  "artifacts": {
+    "provenance": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_provenance.json",
+    "run_summary": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_run_summary.json",
+    "metric_result": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_metric_result.json",
+    "run_stats": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_run_stats.json",
+    "prediction_manifest": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_prediction_manifest.json",
+    "dataset_identity": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_cdm_dataset_identity.json"
+  },
   "backend": "vllm",
   "execution_provider": "",
   "backend_family": "rocm",

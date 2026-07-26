@@ -12,7 +12,7 @@ command: |
     --adapter adapter/run_adapter.py --model-id logics-parsing-v2 \
     --backend vllm --server-url http://127.0.0.1:8000/v1 --api-model-name logics-parsing-v2
 expected_overall:
-  value: 0.0
+  value: 90.42
   tolerance: 0.5
 ---
 
@@ -43,7 +43,7 @@ make eval-linux
 
 ## Expected output
 
-Overall **TBD** (+/-0.5 tolerance). Full 1651-page run takes ~5-8 minutes with vLLM (8 concurrent).
+Overall **90.42** (+/-0.5 tolerance). Full 1651-page run takes ~5-6 hours with vLLM (8 concurrent, AMD gfx1100).
 
 ## If it fails
 

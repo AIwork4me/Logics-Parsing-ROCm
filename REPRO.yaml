@@ -2,13 +2,13 @@ schema_version: 1
 model_id: "logics-parsing-v2"
 platform: "linux-rocm"
 backend: "vllm"
-overall: 0.0
+overall: 90.42
 tolerance: 0.5
 command: "omnidocbench-rocm run --stage all --platform linux-rocm --version v16 --revision 2b161d0 --adapter adapter/run_adapter.py --model-id logics-parsing-v2 --backend vllm --server-url http://127.0.0.1:8000/v1 --api-model-name logics-parsing-v2"
 weights:
   model: "Alibaba-DT/Logics-Parsing-v2"
-  revision: "not_recorded"
-  sha256: "not_recorded"
+  revision: "master"
+  sha256: "72b365ebbbf5fb79a2379ca30bf2d637d4c0a6848c193ab3662004ca8545ace4"
 environment:
   type: "venv"
   image: "not_recorded"
@@ -21,7 +21,7 @@ dataset:
   version: "v1.6"
   revision: "2b161d0"
   gt_sha256: "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
-git_commit: "TODO"
+git_commit: "076daec1874ad0dbba7745e54586cbaf2778d9b7"
 inference_params:
   prompt: "QwenVL HTML"
   temperature: 0.1
