@@ -242,7 +242,7 @@ def _run_transformers(imgs: list[Path], out_dir: Path, cfg: dict, skip_existing:
     processor = AutoProcessor.from_pretrained(weights_dir)
     processor.image_processor.max_pixels = params.get("max_pixels", 7200 * 32 * 32)
     processor.image_processor.min_pixels = params.get("min_pixels", 3136)
-    print(f"[transformers] Model loaded. device_map={model.hf_device_map}")
+    print(f"[transformers] Model loaded. device={next(model.parameters()).device}")
 
     stats: list[dict] = []
     ok = fail = fallback = 0
