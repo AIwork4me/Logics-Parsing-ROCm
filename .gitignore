@@ -21,6 +21,10 @@ adapter/setup/.env.local
 out/
 *.tmp
 
+# Generated outputs (predictions and results are engine artifacts)
+predictions/
+!predictions/logics-parsing-v2/_run_stats.json
+
 # OS
 .DS_Store
 Thumbs.db
