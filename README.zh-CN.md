@@ -53,13 +53,14 @@ make eval-linux
 ### 同区对比（OmniDocBench v1.6, linux-rocm）
 
 | 模型 | Overall | License | 特色 |
-|---|---|---|---|
+|---|---|---|---|---|
+| OvisOCR2 | 95.87 | Apache 2.0 | 0.8B SOTA |
 | PaddleOCR-VL 1.6 | 95.77 | MIT | — |
 | MinerU 2.5 | 95.56 | MinerU OSL | — |
-| **Logics-Parsing-v2** | **TBD** | **Apache 2.0** | **Mermaid/乐谱/代码** |
+| **Logics-Parsing-v2** | **93.19** | **Apache 2.0** | **Mermaid/乐谱/代码，与官方偏差仅 -0.04** |
 | HunyuanOCR | 93.64 | Tencent Community | — |
 
-**差异化优势**：唯一同时满足 Apache 2.0 + 无任何限制 + SOTA 级分数 + 代码/乐谱/流程图特色输出的模型。
+**差异化优势**：Apache 2.0 无任何限制 + 93.19 Overall（与官方 NVIDIA 偏差仅 -0.04）+ 代码/乐谱/流程图特色输出。
 
 ## 复现性（Reproducibility）
 

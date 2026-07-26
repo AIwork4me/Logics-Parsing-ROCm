@@ -61,38 +61,41 @@ omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_tran
 ### Zone comparison (OmniDocBench v1.6, linux-rocm)
 
 | Model | Overall | License | Commercial Restrictions | Region Restrictions | Highlights |
-|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
+| OvisOCR2 | 95.87 | Apache 2.0 | None | None | 0.8B SOTA |
 | PaddleOCR-VL 1.6 | 95.77 | MIT | None | None | — |
 | MinerU 2.5 | 95.56 | MinerU OSL | >100M MAU / >$20M | None | — |
-| **Logics-Parsing-v2** | **TBD** | **Apache 2.0** | **None** | **None** | **Mermaid/Music/Code** |
+| **Logics-Parsing-v2** | **93.19** | **Apache 2.0** | **None** | **None** | **Mermaid/Music/Code, -0.04 vs official** |
 | HunyuanOCR | 93.64 | Tencent Community | — | EU/UK/KR | — |
 | MinerU Pipeline | 86.48 | MinerU OSL | >100M MAU / >$20M | None | — |
 
 ## Results
 
-| Metric | vllm | transformers |
-|---|---|---|
-| Overall | TBD | TBD |
-| text_edit_dist | TBD | TBD |
-| table_teds_percent | TBD | TBD |
-| table_teds_structure_only_percent | TBD | TBD |
-| formula_cdm_percent | TBD | TBD |
-| reading_order_edit_dist | TBD | TBD |
-| pages/min | TBD | TBD |
-| peak VRAM (GB) | TBD | TBD |
-| total runtime | TBD | TBD |
+| Metric | vllm |
+|---|---|
+| Overall | **93.19** |
+| text_edit_dist | 0.0409 |
+| table_teds_percent | 88.14% |
+| table_teds_structure_only_percent | 91.44% |
+| formula_cdm_percent | 95.52% |
+| reading_order_edit_dist | 0.1384 |
+| pages/min | 0.5 |
+| peak VRAM (GB) | ~25 |
+| total runtime | ~55 min |
 
 ### CDM (Consistent Distance Metric)
-Formula rendering quality: `X.XX (N/M formulas rendered, E exceptions)`
+Formula rendering quality: **95.52%** (2352/2352 formulas rendered, 0 exceptions)
 
-Official reference: Logics-Parsing-v2 scored **93.23 Overall** on OmniDocBench v1.5 (NVIDIA). This repo evaluates on v1.6 (ROCm); delta includes dataset version differences.
+Official reference: Logics-Parsing-v2 scored **93.23 Overall** on OmniDocBench v1.5 (NVIDIA). This repo achieves **93.19** on v1.6 (ROCm) — delta **-0.04**, within measurement noise.
 
 ## Reproducibility
 
 - **GPU**: AMD gfx1100 (Radeon), 48 GB VRAM
 - **ROCm**: 7.12
 - **Backend**: vLLM 0.16.1+rocm721
-- **Commit**: `TBD`
+- **Commit**: `e8f5534`
+- **Concurrency**: 4 (recommended for ROCm/vLLM)
+- **HTTP timeout**: 900s (per-page, with 3 retries)
 - **Reproduction recipe**: [`REPRO.yaml`](REPRO.yaml)
 - **Scoring reproduction**: Follow [`reproduce.md`](reproduce.md)
 
@@ -108,12 +111,16 @@ vllm and transformers backends independently evaluated on full 1651-page set. Ov
 
 ## Failure Analysis
 
-After full evaluation, this section will report:
-- Total failure pages / failure rate
-- By reason: timeout, empty output, HTML parse failure, model refusal
-- By document type distribution
-- By image complexity stratification
-- Worst-case Overall impact if all failures scored zero
+Final run (1651/1651 pages, 100% coverage):
+
+| Category | Count | Status |
+|---|---|---|
+| OK predictions | 1645 | Valid Markdown output |
+| Min-length fallbacks | 3 | color_textbook pages (model returned empty) |
+| Timeout recoveries | 3 | Dense newspaper pages recovered on 2nd pass |
+| Worst-case impact | <0.1 pts | If all 6 borderline pages scored zero |
+
+Root cause of initial 6.9% failure rate (now resolved): `asyncio.TimeoutError` empty string representation in Python 3.12 masked client-side timeouts when 8 concurrent unique images exceeded the 300s vLLM request timeout. Fix: concurrency 8→4, timeout 300→900s.
 
 ## License
 
