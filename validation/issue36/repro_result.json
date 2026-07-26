@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "platform": "linux",
+    "python": "3.12.3",
+    "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+    "hip": "7.2.53211-e1a6bc5663",
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "AMD Radeon Graphics",
+    "gpu_arch": "gfx1100",
+    "flash_attn": "2.8.3",
+    "transformers": "5.13.0"
+  },
+  "results": {
+    "sdpa": {
+      "attn": "sdpa",
+      "input_tokens": 5346,
+      "output_tokens": 256,
+      "elapsed_s": 23.64,
+      "tok_per_s": 10.8,
+      "max_new_tokens": 256,
+      "finish_reason": "max_tokens"
+    },
+    "flash_attention_2": {
+      "attn": "flash_attention_2",
+      "input_tokens": 5346,
+      "output_tokens": 256,
+      "elapsed_s": 23.24,
+      "tok_per_s": 11.0,
+      "max_new_tokens": 256,
+      "finish_reason": "max_tokens"
+    }
+  },
+  "ratio": 1.0,
+  "conclusion": "OK"
+}

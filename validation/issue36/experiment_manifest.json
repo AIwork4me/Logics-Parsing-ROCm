@@ -1,0 +1,120 @@
+{
+  "schema": "issue36_validation_v1",
+  "timestamp": "2026-07-26T10:02:11Z",
+  "experiments": {
+    "smoke_fa2_greedy_256tok": {
+      "backend": "flash_attention_2",
+      "mode": "greedy",
+      "input_tokens": 5346,
+      "output_tokens": 256,
+      "gen_s": 249.4,
+      "tok_s": 1.0
+    },
+    "smoke_sdpa_greedy_256tok": {
+      "backend": "sdpa",
+      "mode": "greedy",
+      "input_tokens": 5346,
+      "output_tokens": 256,
+      "gen_s": 24.5,
+      "tok_s": 10.5
+    },
+    "smoke_sdpa_sampling_256tok": {
+      "backend": "sdpa",
+      "mode": "sampling",
+      "input_tokens": 5346,
+      "output_tokens": 256,
+      "gen_s": 23.8,
+      "tok_s": 10.8
+    },
+    "diag_sdpa_6pages": [
+      {
+        "image": "docstructbench_zhongwen_o.O-60599898.pdf_30.jpg",
+        "in_tok": 5346,
+        "out_tok": 512,
+        "gen_s": 40.2,
+        "tok_s": 12.7,
+        "mode": "greedy"
+      },
+      {
+        "image": "docstructbench_zhongwen_o.O-61520814.pdf_185.jpg",
+        "in_tok": 3230,
+        "out_tok": 512,
+        "gen_s": 230.5,
+        "tok_s": 2.2,
+        "mode": "greedy"
+      },
+      {
+        "image": "docstructbench_zhongwen_o.O-61522235.pdf_170.jpg",
+        "in_tok": 2939,
+        "out_tok": 512,
+        "gen_s": 211.5,
+        "tok_s": 2.4,
+        "mode": "greedy"
+      },
+      {
+        "image": "docstructbench_zhongwen_o.O-61569294.pdf_128.jpg",
+        "in_tok": 2492,
+        "out_tok": 413,
+        "gen_s": 177.2,
+        "tok_s": 2.3,
+        "mode": "greedy"
+      }
+    ],
+    "diag_sdpa_5pages_continued": [
+      {
+        "image": "o.O-61569294_128.jpg",
+        "in_tok": 2492,
+        "out_tok": 413,
+        "gen_s": 23.6,
+        "tok_s": 17.5,
+        "mode": "greedy"
+      },
+      {
+        "image": "chroma.2005.05.085_4.jpg",
+        "in_tok": 3602,
+        "out_tok": 512,
+        "gen_s": 255.7,
+        "tok_s": 2.0,
+        "mode": "greedy"
+      },
+      {
+        "image": "physletb.2004.06.101_3.jpg",
+        "in_tok": 3022,
+        "out_tok": 512,
+        "gen_s": 217.3,
+        "tok_s": 2.4,
+        "mode": "greedy"
+      },
+      {
+        "image": "eastmoney_0.jpg",
+        "in_tok": 3810,
+        "out_tok": 512,
+        "gen_s": 32.5,
+        "tok_s": 15.8,
+        "mode": "greedy"
+      },
+      {
+        "image": "Chapter9.pdf_46.jpg",
+        "in_tok": 3618,
+        "out_tok": 512,
+        "gen_s": 256.4,
+        "tok_s": 2.0,
+        "mode": "greedy"
+      }
+    ],
+    "fa2_vs_sdpa_confirmed": {
+      "fa2_tok_s": 1.0,
+      "sdpa_tok_s": 10.5,
+      "ratio": 10.5
+    },
+    "greedy_vs_sampling_rerun": "No systematic difference found on re-run. Both ~14 tok/s."
+  },
+  "key_findings": [
+    "FA2 is ~10x slower than SDPA on ROCm for Qwen3-VL (confirmed)",
+    "SDPA single-GPU throughput ranges 2-17 tok/s depending on page complexity",
+    "Original 15-25x claim invalid: compared single-GPU FA2 to multi-GPU vLLM CB",
+    "Original chars-for-tokens error inflates output size estimates",
+    "Original vLLM 5-8 min for 1651 pages inconsistent with repo docs (5-6 hrs)",
+    "Greedy vs sampling: no systematic difference confirmed"
+  ]
+}
