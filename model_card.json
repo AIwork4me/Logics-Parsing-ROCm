@@ -10,16 +10,15 @@
     "linux-rocm": "community",
     "windows-hip": "community-wanted"
   },
-  "eval_date": "2026-07-25",
+  "eval_date": "2026-07-26",
   "omnidocbench_version": "v1.6",
-  "overall": 90.42,
+  "overall": 93.19,
   "submetrics": {
-    "text_edit_dist": 0.1063,
-    "table_teds_percent": 86.69,
-    "table_teds_structure_only_percent": 89.85,
-    "formula_cdm_percent": 95.2,
-    "formula_edit_dist": 0.1105,
-    "reading_order_edit_dist": 0.1951
+    "text_edit_dist": 0.0409,
+    "table_teds_percent": 88.14,
+    "table_teds_structure_only_percent": 91.44,
+    "formula_cdm_percent": 95.52,
+    "reading_order_edit_dist": 0.1384
   },
   "hardware": {
     "gpu": "AMD gfx1100",
@@ -44,6 +43,7 @@
   "official_reference": {
     "source": "https://github.com/alibaba/Logics-Parsing (OmniDocBench v1.5)",
     "source_overall": 93.23,
-    "note": "Official NVIDIA v1.5 vs this repo ROCm v1.6 — delta includes dataset version differences"
+    "note": "Official NVIDIA v1.5 vs this repo ROCm v1.6 — delta includes dataset version differences",
+    "rocm_v16_overall": 93.19
   }
 }

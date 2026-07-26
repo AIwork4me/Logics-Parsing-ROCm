@@ -1,34 +1,36 @@
-schema_version: 1
-model_id: "logics-parsing-v2"
-platform: "linux-rocm"
-backend: "vllm"
-overall: 90.42
-tolerance: 0.5
-command: "omnidocbench-rocm run --stage all --platform linux-rocm --version v16 --revision 2b161d0 --adapter adapter/run_adapter.py --model-id logics-parsing-v2 --backend vllm --server-url http://127.0.0.1:8000/v1 --api-model-name logics-parsing-v2"
-weights:
-  model: "Alibaba-DT/Logics-Parsing-v2"
-  revision: "master"
-  sha256: "72b365ebbbf5fb79a2379ca30bf2d637d4c0a6848c193ab3662004ca8545ace4"
-environment:
-  type: "venv"
-  image: "not_recorded"
-  rocm: "7.12"
-hardware:
-  gpu: "AMD gfx1100"
-  vram_mb: 49152
+backend: vllm
+command: omnidocbench-rocm run --stage all --platform linux-rocm --version v16 --revision
+  2b161d0 --adapter adapter/run_adapter.py --model-id logics-parsing-v2 --backend
+  vllm --server-url http://127.0.0.1:8000/v1 --api-model-name logics-parsing-v2
 dataset:
-  name: "OmniDocBench"
-  version: "v1.6"
-  revision: "2b161d0"
-  gt_sha256: "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
-git_commit: "076daec1874ad0dbba7745e54586cbaf2778d9b7"
+  gt_sha256: a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496
+  name: OmniDocBench
+  revision: 2b161d0
+  version: v1.6
+environment:
+  image: not_recorded
+  rocm: '7.12'
+  type: venv
+git_commit: 076daec1874ad0dbba7745e54586cbaf2778d9b7
+hardware:
+  gpu: AMD gfx1100
+  vram_mb: 49152
 inference_params:
-  prompt: "QwenVL HTML"
-  temperature: 0.1
-  top_p: 0.5
-  repetition_penalty: 1.05
+  attn_implementation: flash_attention_2
+  dtype: bfloat16
   max_new_tokens: 16384
   max_pixels: 7372800
   min_pixels: 3136
-  attn_implementation: "flash_attention_2"
-  dtype: "bfloat16"
+  prompt: QwenVL HTML
+  repetition_penalty: 1.05
+  temperature: 0.1
+  top_p: 0.5
+model_id: logics-parsing-v2
+overall: 93.19
+platform: linux-rocm
+schema_version: 1
+tolerance: 0.5
+weights:
+  model: Alibaba-DT/Logics-Parsing-v2
+  revision: master
+  sha256: 72b365ebbbf5fb79a2379ca30bf2d637d4c0a6848c193ab3662004ca8545ace4

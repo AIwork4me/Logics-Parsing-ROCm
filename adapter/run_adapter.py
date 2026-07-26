@@ -84,7 +84,7 @@ async def _call_vllm(session: aiohttp.ClientSession, server_url: str, api_model_
     last_err = None
     for attempt in range(max_retries):
         try:
-            async with session.post(f"{server_url}/chat/completions", json=payload, timeout=aiohttp.ClientTimeout(total=300)) as resp:
+            async with session.post(f"{server_url}/chat/completions", json=payload, timeout=aiohttp.ClientTimeout(total=900)) as resp:
                 data = await resp.json()
                 if resp.status == 200:
                     content = data["choices"][0]["message"]["content"]
@@ -124,7 +124,7 @@ async def _run_vllm(imgs: list[Path], out_dir: Path, cfg: dict, skip_existing: b
     server_url = cfg.get("server_url", "http://127.0.0.1:8000/v1")
     api_model_name = cfg.get("api_model_name", "logics-parsing-v2")
     params = cfg.get("inference_params", adapter_config.INFERENCE_PARAMS)
-    concurrency = int(cfg.get("concurrency", 8))
+    concurrency = int(cfg.get("concurrency", 4))
 
     count = len(imgs)
     stats: list[dict] = []
@@ -169,8 +169,8 @@ async def _run_vllm(imgs: list[Path], out_dir: Path, cfg: dict, skip_existing: b
                     stats.append({"image": img.name, "status": "ok", "seconds": time.time() - t0, "attempts": 1})
                 except Exception as e:
                     fail += 1
-                    stats.append({"image": img.name, "status": f"failed: {e}", "error": str(e), "seconds": time.time() - t0, "attempts": 0})
-                    errors_fp.write(json.dumps({"image": img.name, "reason": str(e)}) + "\n")
+                    stats.append({"image": img.name, "status": f"failed: {e}", "error": repr(e), "seconds": time.time() - t0, "attempts": 0})
+                    errors_fp.write(json.dumps({"image": img.name, "reason": repr(e)}) + "\n")
                     errors_fp.flush()
                     if target.exists():
                         try:
@@ -296,8 +296,8 @@ def _run_transformers(imgs: list[Path], out_dir: Path, cfg: dict, skip_existing:
             stats.append({"image": img.name, "status": "ok", "seconds": time.time() - t0, "attempts": 1})
         except Exception as e:
             fail += 1
-            stats.append({"image": img.name, "status": f"failed: {e}", "error": str(e), "seconds": time.time() - t0, "attempts": 0})
-            errors_fp.write(json.dumps({"image": img.name, "reason": str(e)}) + "\n")
+            stats.append({"image": img.name, "status": f"failed: {e}", "error": repr(e), "seconds": time.time() - t0, "attempts": 0})
+            errors_fp.write(json.dumps({"image": img.name, "reason": repr(e)}) + "\n")
             errors_fp.flush()
             if target.exists():
                 try:

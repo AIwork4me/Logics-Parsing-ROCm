@@ -80,7 +80,7 @@ if __name__ == "__main__":
     p.add_argument("--platform", default="linux-rocm", choices=PLATFORMS)
     p.add_argument("--backend", default="vllm")
     p.add_argument("--server-url", default="http://127.0.0.1:8000/v1")
-    p.add_argument("--concurrency", type=int, default=8)
+    p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--resume", action="store_true", help="Skip existing .md files")
     p.add_argument("--dry-run", action="store_true", help="Run environment checks only")
     p.add_argument("--image", help="Single-image diagnostic mode")
