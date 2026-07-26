@@ -61,7 +61,7 @@ omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_tran
 ### Zone comparison (OmniDocBench v1.6, linux-rocm)
 
 | Model | Overall | License | Commercial Restrictions | Region Restrictions | Highlights |
-|---|---|---|---|---|---|---|
+|-------|---------|---------|-------------------------|---------------------|------------|
 | OvisOCR2 | 95.87 | Apache 2.0 | None | None | 0.8B SOTA |
 | PaddleOCR-VL 1.6 | 95.77 | MIT | None | None | — |
 | MinerU 2.5 | 95.56 | MinerU OSL | >100M MAU / >$20M | None | — |
