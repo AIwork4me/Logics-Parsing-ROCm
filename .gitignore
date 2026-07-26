@@ -25,6 +25,9 @@ out/
 predictions/
 !predictions/logics-parsing-v2/_run_stats.json
 
+# Model weights (downloaded via adapter/setup/download_model.py)
+weights/
+
 # OS
 .DS_Store
 Thumbs.db
