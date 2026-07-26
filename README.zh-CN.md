@@ -5,7 +5,7 @@
 - **模型**：Logics-Parsing-v2（Qwen3-VL），Apache 2.0
 - **权重**：[Alibaba-DT/Logics-Parsing-v2](https://modelscope.cn/models/Alibaba-DT/Logics-Parsing-v2)（ModelScope）
 - **平台**：linux-rocm（`community`），windows-hip（`community-wanted`）
-- **后端**：vLLM（主），transformers（交叉验证）
+- **后端**：vLLM（主，全量 1651 页评测），transformers（Python API，已验证单图推理可用）
 
 ## 安装（Install）
 

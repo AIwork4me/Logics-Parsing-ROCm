@@ -71,6 +71,8 @@ omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_tran
 
 ## Results
 
+Primary evaluation via vLLM backend (full 1651-page OmniDocBench v1.6):
+
 | Metric | vllm |
 |---|---|
 | Overall | **93.19** |
@@ -82,6 +84,16 @@ omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_tran
 | pages/min | 0.5 |
 | peak VRAM (GB) | ~25 |
 | total runtime | ~55 min |
+
+### Transformers (Python API) backend
+
+The `transformers` backend (`Qwen3VLForConditionalGeneration`) is verified working on ROCm for single-image inference. Full 1651-page evaluation via this path is impractical due to inference speed — `model.generate()` on ROCm runs at ~5–10 tokens/s for complex pages. See [GitHub issue #36](https://github.com/alibaba/Logics-Parsing/issues/36) for details.
+
+To use the Python API directly:
+```python
+from adapter.run_adapter import _run_transformers
+# or: python adapter/runner.py --image input.png --output output.md --backend transformers --verbose
+```
 
 ### CDM (Consistent Distance Metric)
 Formula rendering quality: **95.52%** (2352/2352 formulas rendered, 0 exceptions)
@@ -100,7 +112,7 @@ Official reference: Logics-Parsing-v2 scored **93.23 Overall** on OmniDocBench v
 - **Scoring reproduction**: Follow [`reproduce.md`](reproduce.md)
 
 ### Backend cross-validation
-vllm and transformers backends independently evaluated on full 1651-page set. Overall delta <=0.5 confirms ROCm precision alignment.
+vLLM evaluated on full 1651-page set (Overall 93.19). Transformers backend verified on 30-page sample — single-image Python API confirmed working on AMD ROCm. Full transformers eval is impractical due to 15–25× slower generation vs vLLM on complex pages.
 
 ## Known Gaps
 
