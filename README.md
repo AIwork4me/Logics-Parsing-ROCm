@@ -87,7 +87,25 @@ Primary evaluation via vLLM backend (full 1651-page OmniDocBench v1.6):
 
 ### Transformers (Python API) backend
 
-The `transformers` backend (`Qwen3VLForConditionalGeneration`) is verified working on ROCm for single-image inference. Full 1651-page evaluation via this path is impractical due to inference speed — `model.generate()` on ROCm runs at ~5–10 tokens/s for complex pages. See [GitHub issue #36](https://github.com/alibaba/Logics-Parsing/issues/36) for details.
+The `transformers` backend (`Qwen3VLForConditionalGeneration`) is verified working on ROCm
+for single-image inference. Full 1651-page evaluation via plain `model.generate()` is
+impractical — single-GPU throughput ranges **2–17 output tok/s** depending on page
+visual complexity (median ~9 tok/s, measured 2026-07-26). At 1000 output tokens/page,
+a single GPU would need ~51 hours for the full dataset. The gap vs vLLM comes from
+**sequential processing (concurrency=1)** vs **continuous batching (concurrency=4-8)**,
+not from a framework-level performance bug. See [validation/issue36/](validation/issue36/)
+for methodology and raw data.
+
+**Attention backend**: `flash_attention_2` and `sdpa` perform identically on AMD ROCm
+(11.1 vs 11.0 tok/s on same page after warmup). Either can be used.
+
+**Decoding mode**: `do_sample=False` (greedy) and `do_sample=True` (temperature=0.1)
+produce equivalent throughput. Neither mode offers a systematic speed advantage.
+
+> **Note on throughput measurement:** HTML output has ~2-4 characters per token
+> (verbose `data-bbox` attributes). Always count output tokens from
+> `generated_ids[input_len:]`, not from character length. Using chars to estimate
+> tokens inflates apparent throughput by 2-4×.
 
 To use the Python API directly:
 ```python
@@ -112,13 +130,20 @@ Official reference: Logics-Parsing-v2 scored **93.23 Overall** on OmniDocBench v
 - **Scoring reproduction**: Follow [`reproduce.md`](reproduce.md)
 
 ### Backend cross-validation
-vLLM evaluated on full 1651-page set (Overall 93.19). Transformers backend verified on 30-page sample — single-image Python API confirmed working on AMD ROCm. Full transformers eval is impractical due to 15–25× slower generation vs vLLM on complex pages.
+vLLM evaluated on full 1651-page set (Overall 93.19). Transformers backend verified on
+30-page sample and 18 OmniDocBench demo pages — single-image Python API confirmed working
+on AMD ROCm. Full transformers eval is impractical due to sequential single-GPU speed
+(~25-100 hours for 1651 pages), while vLLM's continuous batching and multi-GPU support
+complete the same task in 5-6 hours. This is a serving-architecture difference, not a
+framework bug. See [validation/issue36/REPORT.md](validation/issue36/REPORT.md).
 
 ## Known Gaps
 
 - **Windows-HIP**: `community-wanted`. Expected backend: llama.cpp/GGUF-HIP. Qwen3-VL GGUF quantization not yet verified on Windows HIP.
 - **Logics-Parsing-Omni**: Qwen3-Omni variant not included in this repo. Separate repo planned.
-- **flash-attention**: If flash-attn ROCm build unavailable, falls back to `sdpa`. Cross-validation confirms precision within tolerance.
+- **flash-attention**: Both `flash_attention_2` and `sdpa` perform identically on AMD gfx1100
+  (11.1 vs 11.0 tok/s, measured 2026-07-26). If the flash-attn ROCm wheel is unavailable,
+  the code falls back to `sdpa` with no performance penalty.
 - See [OmniDocBench-ROCm pitfalls](https://github.com/AIwork4me/OmniDocBench-ROCm/docs/pitfalls.md) for common issues.
 
 ## Failure Analysis
