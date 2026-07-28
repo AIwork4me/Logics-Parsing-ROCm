@@ -23,9 +23,24 @@
       "status": "valid",
       "assurance": "evidence-complete",
       "primary": true,
-      "benchmark": {"name": "OmniDocBench", "version": "v1.6", "metric_set": "quick_match + cdm"},
-      "implementation": {"backend": "vllm", "precision": "bf16", "serving_stack": "vLLM-on-ROCm 0.16.1+rocm721", "engine_version": "vllm 0.16.1"},
-      "coverage": {"platform": "linux-rocm", "page_count": 1651, "full_set": true, "ok_pages": 1651, "failed_pages": 0},
+      "benchmark": {
+        "name": "OmniDocBench",
+        "version": "v1.6",
+        "metric_set": "quick_match + cdm"
+      },
+      "implementation": {
+        "backend": "vllm",
+        "precision": "bf16",
+        "serving_stack": "vLLM-on-ROCm 0.16.1+rocm721",
+        "engine_version": "vllm 0.16.1"
+      },
+      "coverage": {
+        "platform": "linux-rocm",
+        "page_count": 1651,
+        "full_set": true,
+        "ok_pages": 1651,
+        "failed_pages": 0
+      },
       "metrics": {
         "overall": 93.19,
         "text_edit_dist": 0.0409,
@@ -34,8 +49,14 @@
         "reading_order_edit_dist": 0.1384,
         "official_reference_note": "Official Logics-Parsing-v2 = 93.23 on OmniDocBench v1.5 (NVIDIA). This repo = 93.19 on v1.6 (ROCm); delta -0.04 (within noise) — external reference, NOT our result (docs/benchmark-context.md)."
       },
-      "hardware": {"gpu": "AMD gfx1100", "vram_mb": 49152, "rocm_driver": "7.12"},
-      "software": {"rocm": "7.12"},
+      "hardware": {
+        "gpu": "AMD gfx1100",
+        "vram_mb": 49152,
+        "rocm_driver": "7.12"
+      },
+      "software": {
+        "rocm": "7.12"
+      },
       "artifacts": {
         "run_summary": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_run_summary.json",
         "provenance": "results/omnidocbench/v16/linux-rocm/logics-parsing-v2_v16_quick_match_provenance.json",
@@ -51,8 +72,91 @@
         "adapter_command": "python adapter/run_adapter.py --backend vllm --platform linux-rocm",
         "dataset_revision": "2b161d0",
         "note": "prediction_manifest_sha256 verified against the committed file; page conservation 1651==1651 ok, 0 failed. NOT score-reproduced (re-scoring not performed in all-safe mode)."
+      },
+      "producer_assurance": "evidence-complete",
+      "run_spec": {
+        "model": {
+          "model_id": "logics-parsing-v2",
+          "model_revision": "unknown",
+          "weights_sha256": "unknown"
+        },
+        "implementation": {
+          "implementation_id": "logics-parsing-v2-vllm-linux-rocm",
+          "platform": "linux-rocm",
+          "backend": "vllm",
+          "precision": "bf16",
+          "topology": "unknown"
+        },
+        "benchmark": {
+          "benchmark_id": "omnidocbench",
+          "benchmark_version": "v1.6",
+          "dataset_subset": "full",
+          "scorer_revision": "2b161d0",
+          "scoring_protocol": "default",
+          "page_set_hash": "unknown"
+        },
+        "inference": {
+          "prompt_hash": "unknown",
+          "preprocessing_config_hash": "unknown",
+          "postprocessing_config_hash": "unknown",
+          "runtime_config_hash": "unknown"
+        }
+      },
+      "run_spec_hash": "sha256:fa765236dac34bcad1bf13a72683edaeaab71e9af7bc190f080d240c4797035d",
+      "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "accelerator_family": "rocm"
+    }
+  ],
+  "platforms": [
+    "linux-rocm"
+  ],
+  "primary_selection": {
+    "model_id": "logics-parsing-v2",
+    "comparison_track_id": "omnidocbench-v1-6-full-default-f23c37da",
+    "result_id": "logics-parsing-v2__linux-rocm__vllm__bf16__v1-6__4bee8ff0de24",
+    "selected_by": "AIwork4me",
+    "selected_at": "2026-07-28T00:00:00Z",
+    "rationale": "Explicit maintainer choice (round-2); never highest-score auto-select.",
+    "policy_version": "round-2-2026-07"
+  },
+  "comparison_tracks": [
+    {
+      "track_id": "omnidocbench-v1-6-full-default-f23c37da",
+      "version": "1",
+      "benchmark": {
+        "id": "omnidocbench",
+        "version": "v1.6"
+      },
+      "dataset": {
+        "subset": "full",
+        "page_set_hash": ""
+      },
+      "scorer": {
+        "protocol": "default",
+        "revision": ""
+      },
+      "eligibility": {
+        "excluded_statuses": [
+          "superseded",
+          "retracted",
+          "invalid"
+        ]
       }
     }
   ],
-  "platforms": ["linux-rocm"]
+  "licenses": {
+    "code": {
+      "category": "open-source-software",
+      "spdx": "Apache-2.0"
+    },
+    "model": {
+      "assessment_basis": "Apache-2.0 code+weights per upstream",
+      "category": "open-weights",
+      "name": "Apache License 2.0 (code + weights, per upstream)",
+      "commercial_use": "permitted (no restrictions per model_card)",
+      "geographic_restrictions": [],
+      "acceptable_use_restrictions": [],
+      "weights_license": "Apache-2.0"
+    }
+  }
 }
