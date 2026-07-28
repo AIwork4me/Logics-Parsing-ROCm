@@ -1,0 +1,51 @@
+# rocmdoc.yaml — Logics-Parsing-ROCm CAPABILITY manifest (ADR-0009).
+schema_version: 1
+project:
+  name: Logics-Parsing-ROCm
+  repo: AIwork4me/Logics-Parsing-ROCm
+  homepage: https://github.com/AIwork4me/Logics-Parsing-ROCm
+  description: AMD ROCm port of Alibaba Logics-Parsing-v2 for OmniDocBench v1.6.
+upstream:
+  name: alibaba/Logics-Parsing
+  repo: https://github.com/alibaba/Logics-Parsing
+  revision: not_recorded
+  url: https://github.com/alibaba/Logics-Parsing
+model:
+  id: logics-parsing-v2
+  version: "0.1.0"
+  task: document-parsing
+  arch: VLM (Qwen3VL)
+licenses:
+  code:
+    category: open-source-ai
+    spdx: Apache-2.0
+    commercial_use: permitted
+  weights:
+    category: open-source-ai
+    spdx: Apache-2.0
+    name: Apache License 2.0 (Logics-Parsing-v2 weights, per upstream)
+    commercial_use: permitted
+interfaces:
+  - standard-cli
+  - adapter-script
+implementations:
+  - platform: linux-rocm
+    backend: vllm
+    precision: bf16
+    interface: standard-cli
+    status: supported
+    topology: managed-local-server
+    note: "PRIMARY. Logics-Parsing-v2 via vLLM-on-ROCm. Full 1651, Overall 93.19 (evidence-complete)."
+  - platform: linux-rocm
+    backend: transformers
+    precision: bf16
+    interface: adapter-script
+    status: experimental
+    topology: embedded-python
+    note: "Cross-validation path (Qwen3VLForConditionalGeneration). Verified working on ROCm but ~51h for full set on one GPU; not a formal result."
+  - platform: windows-hip
+    backend: vllm
+    precision: bf16
+    interface: adapter-script
+    status: planned
+    note: "Community-wanted; no evidence. Not an evaluated platform (§16.4)."

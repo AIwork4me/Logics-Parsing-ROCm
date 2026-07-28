@@ -162,3 +162,11 @@ Root cause of initial 6.9% failure rate (now resolved): `asyncio.TimeoutError` e
 ## License
 
 Apache License 2.0. No commercial restrictions. No geographic restrictions.
+
+<!-- BEGIN ROCMDOC GENERATED RESULTS -->
+| Backend | Platform | Pages | Overall | Assurance | Status | Result ID |
+|---|---|---|---|---|---|---|
+| vllm | linux-rocm | 1651 | 93.19 | evidence-complete | valid | `logics-parsing-v2__linux-rocm__vllm__bf16__v1-6__4bee8ff0de24` *(primary)* |
+
+> Generated from `model_card_v2.json` (single source of truth). Overall is the raw-evidence-derived value; external/experimental references live in `docs/benchmark-context.md`.
+<!-- END ROCMDOC GENERATED RESULTS -->
