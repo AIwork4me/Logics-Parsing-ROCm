@@ -45,7 +45,7 @@
         "overall": 93.19,
         "text_edit_dist": 0.0409,
         "formula_cdm_percent": 95.52,
-        "table_tides_percent": 88.14,
+        "table_teds_percent": 88.14,
         "reading_order_edit_dist": 0.1384,
         "official_reference_note": "Official Logics-Parsing-v2 = 93.23 on OmniDocBench v1.5 (NVIDIA). This repo = 93.19 on v1.6 (ROCm); delta -0.04 (within noise) — external reference, NOT our result (docs/benchmark-context.md)."
       },

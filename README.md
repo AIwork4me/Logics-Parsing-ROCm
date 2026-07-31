@@ -58,16 +58,14 @@ omnidocbench-rocm score --platform linux-rocm --predictions-dir predictions_tran
 | `min_pixels` | `3136` |
 | `dtype` | `bfloat16` |
 
-### Zone comparison (OmniDocBench v1.6, linux-rocm)
+### Zone comparison
 
-| Model | Overall | License | Commercial Restrictions | Region Restrictions | Highlights |
-|-------|---------|---------|-------------------------|---------------------|------------|
-| OvisOCR2 | 95.87 | Apache 2.0 | None | None | 0.8B SOTA |
-| PaddleOCR-VL 1.6 | 95.77 | MIT | None | None | — |
-| MinerU 2.5 | 95.56 | MinerU OSL | >100M MAU / >$20M | None | — |
-| **Logics-Parsing-v2** | **93.19** | **Apache 2.0** | **None** | **None** | **Mermaid/Music/Code, -0.04 vs official** |
-| HunyuanOCR | 93.64 | Tencent Community | — | EU/UK/KR | — |
-| MinerU Pipeline | 86.48 | MinerU OSL | >100M MAU / >$20M | None | — |
+Cross-model comparison (scores, licenses, assurance levels) is generated and
+maintained in the **[central hub](https://github.com/AIwork4me/OmniDocBench-ROCm)**,
+not hand-written in this repo (ROCmDoc Standard §3.4 / §12 — a model repo MUST
+NOT maintain a cross-model leaderboard). This repo's own result is in the
+generated block below; the calibrated `93.19` (v1.6 / linux-rocm) vs upstream
+`93.23` (v1.5 / NVIDIA) comparison is documented under **Results**.
 
 ## Results
 

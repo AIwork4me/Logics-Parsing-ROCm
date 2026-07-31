@@ -50,17 +50,9 @@ make eval-linux
 | `max_pixels` | `7200 x 32 x 32` |
 | `dtype` | `bfloat16` |
 
-### 同区对比（OmniDocBench v1.6, linux-rocm）
+### 同区对比
 
-| 模型 | Overall | License | 特色 |
-|---|---|---|---|---|
-| OvisOCR2 | 95.87 | Apache 2.0 | 0.8B SOTA |
-| PaddleOCR-VL 1.6 | 95.77 | MIT | — |
-| MinerU 2.5 | 95.56 | MinerU OSL | — |
-| **Logics-Parsing-v2** | **93.19** | **Apache 2.0** | **Mermaid/乐谱/代码，与官方偏差仅 -0.04** |
-| HunyuanOCR | 93.64 | Tencent Community | — |
-
-**差异化优势**：Apache 2.0 无任何限制 + 93.19 Overall（与官方 NVIDIA 偏差仅 -0.04）+ 代码/乐谱/流程图特色输出。
+跨模型对比（分数、许可证、保证等级）由 **[中央 hub](https://github.com/AIwork4me/OmniDocBench-ROCm)** 统一生成与维护，不在本仓手写维护（ROCmDoc Standard §3.4 / §12：模型仓 MUST NOT 维护跨模型榜单）。本仓自身结果见下方生成块；`93.19`（v1.6 / linux-rocm）与上游 `93.23`（v1.5 / NVIDIA）的口径校准对比见 **Results** 一节。
 
 ## 复现性（Reproducibility）
 
