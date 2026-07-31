@@ -14,8 +14,12 @@ REPO = Path(__file__).resolve().parents[1]
 CARD = REPO / "model_card_v2.json"
 LOCK = REPO / ".rocmdoc" / "spec-lock.json"
 
-omnidocbench_rocm = pytest.importorskip("omnidocbench_rocm")
-from omnidocbench_rocm import model_card_v2 as mc, run_spec as rs  # noqa: E402
+pytest.importorskip("omnidocbench_rocm")
+from omnidocbench_rocm import model_card_v2 as mc  # noqa: E402
+try:  # run_spec is a Round-2 central module; the published engine may predate it
+    from omnidocbench_rocm import run_spec as rs  # noqa: E402
+except ImportError:
+    rs = None
 
 
 def test_card_v2_valid():
@@ -33,6 +37,8 @@ def test_results_have_round2_identity():
 
 
 def test_run_spec_hash_recomputes():
+    if rs is None:
+        pytest.skip("run_spec (Round-2 central) not in the installed engine")
     card = json.loads(CARD.read_text())
     for res in card["results"]:
         spec = res["run_spec"]
