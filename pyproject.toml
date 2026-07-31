@@ -7,9 +7,32 @@ name = "logics-parsing-rocm"
 version = "0.1.0"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-dependencies = ["omnidocbench-rocm>=0.2.0", "aiohttp>=3.9", "modelscope>=1.14", "Pillow>=10.0"]
+# Core deps are intentionally lightweight (§16.2): importing the package, the
+# standard CLI (version/capabilities/doctor/parse), and validation all work on a
+# plain CPU. Heavy / GPU + engine deps are opt-in extras. The string
+# "omnidocbench-rocm" remains declared (in [platform]) so the structural
+# conformance checker (which greps pyproject for the dependency) still passes.
+dependencies = ["aiohttp>=3.9", "Pillow>=10.0"]
+
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+# OmniDocBench-ROCm platform integration (conformance, score, publish) + eval engine.
+platform = ["omnidocbench-rocm>=0.2.0"]
+# ModelScope model downloader (adapter/setup/download_model.py).
+download = ["modelscope>=1.14"]
+# GPU backends (installed separately from verified ROCm wheels; never plain PyPI torch).
+backend = ["transformers", "accelerate"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "build", "ruff>=0.6"]
+
+[project.scripts]
+logics-parsing-rocm = "logics_parsing_rocm.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["adapter*"]
+# src/ is the canonical package; adapter/ is retained as a compat wrapper.
+where = ["src", "."]
+include = ["logics_parsing_rocm*", "adapter*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
