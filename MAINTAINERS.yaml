@@ -1,0 +1,28 @@
+# MAINTAINERS.yaml — Logics-Parsing-ROCm ownership & review scope
+# ROCmDoc Standard 1.0 §10 QS-6. Fill in real adapter-owner handles; do NOT
+# fabricate. Central platform ownership: AIwork4me/OmniDocBench-ROCm/MAINTAINERS.yaml.
+
+schema_version: 1
+repo: AIwork4me/Logics-Parsing-ROCm
+model_id: logics-parsing-v2
+default_owner: "@AIwork4me"            # replace with the real adapter owner
+default_reviewers: ["@AIwork4me"]
+
+areas:
+  - area: adapter
+    path: adapter/
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+  - area: backend-vllm
+    path: src/
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+    notes: "linux-rocm vLLM bf16 (full-set primary). Transformers used for sample cross-validation only (not a competing result record)."
+  - area: evidence
+    path: results/
+    owners: ["@AIwork4me"]
+    reviewers: ["@AIwork4me"]
+    notes: "Provenance + prediction manifest; canonical rows are importer-generated."
+
+# default branch: master. This repo locks the central ROCmDoc contract commit
+# in .rocmdoc/spec-lock.json.
